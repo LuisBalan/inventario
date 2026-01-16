@@ -23,7 +23,10 @@ export class NuevoServicioComponent {
       cantidad: ['', [Validators.required, Validators.min(1)]],
       usuario: ['', [Validators.required]],
       comentarios: ['', [Validators.required, Validators.minLength(5)]],
-      imagen: ['', [Validators.required]]
+      imagen: ['', [Validators.required]],
+      costoUnitario: ['', [Validators.required, Validators.min(0)]],
+      monto: ['', [Validators.required, Validators.min(0)]],
+      tipoPago: ['', [Validators.required]]
     });
   }
 
