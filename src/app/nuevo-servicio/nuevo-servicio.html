@@ -1,0 +1,168 @@
+<div class="servicio-container">
+  <div class="servicio-box">
+    <h1 class="servicio-title">Nuevo Servicio</h1>
+
+    <form [formGroup]="servicioForm">
+      <!-- Producto Field -->
+      <div class="form-group">
+        <label for="producto" class="form-label">Producto</label>
+        <select
+          id="producto"
+          formControlName="producto"
+          class="form-input"
+          [class.is-invalid]="submitted && f['producto'].errors"
+        >
+          <option value="">Seleccione un producto</option>
+          <option value="servicio1">Servicio 1</option>
+          <option value="servicio2">Servicio 2</option>
+          <option value="servicio3">Servicio 3</option>
+          <option value="servicio4">Servicio 4</option>
+        </select>
+        <div class="error-message" *ngIf="submitted && f['producto'].errors">
+          <span *ngIf="f['producto'].errors['required']">Producto es requerido</span>
+        </div>
+      </div>
+
+      <!-- Cantidad Field -->
+      <div class="form-group">
+        <label for="cantidad" class="form-label">Cantidad</label>
+        <input
+          type="number"
+          id="cantidad"
+          formControlName="cantidad"
+          class="form-input"
+          placeholder="Cantidad"
+          [class.is-invalid]="submitted && f['cantidad'].errors"
+        />
+        <div class="error-message" *ngIf="submitted && f['cantidad'].errors">
+          <span *ngIf="f['cantidad'].errors['required']">Cantidad es requerida</span>
+          <span *ngIf="f['cantidad'].errors['min']">Cantidad debe ser mayor a 0</span>
+        </div>
+      </div>
+
+      <!-- Usuario/Cliente Field -->
+      <div class="form-group">
+        <label for="usuario" class="form-label">Usuario/Cliente</label>
+        <select
+          id="usuario"
+          formControlName="usuario"
+          class="form-input"
+          [class.is-invalid]="submitted && f['usuario'].errors"
+        >
+          <option value="">Seleccione usuario/cliente</option>
+          <option value="cliente1">Cliente 1</option>
+          <option value="cliente2">Cliente 2</option>
+          <option value="cliente3">Cliente 3</option>
+        </select>
+        <div class="error-message" *ngIf="submitted && f['usuario'].errors">
+          <span *ngIf="f['usuario'].errors['required']">Usuario/Cliente es requerido</span>
+        </div>
+      </div>
+
+      <!-- Comentarios Field -->
+      <div class="form-group">
+        <label for="comentarios" class="form-label">Comentarios</label>
+        <textarea
+          id="comentarios"
+          formControlName="comentarios"
+          class="form-textarea"
+          placeholder="Ingrese sus comentarios"
+          [class.is-invalid]="submitted && f['comentarios'].errors"
+        ></textarea>
+        <div class="error-message" *ngIf="submitted && f['comentarios'].errors">
+          <span *ngIf="f['comentarios'].errors['required']">Comentarios es requerido</span>
+          <span *ngIf="f['comentarios'].errors['minlength']">Comentarios debe tener al menos 5 caracteres</span>
+        </div>
+      </div>
+
+      <!-- Imagen Field -->
+      <div class="form-group">
+        <label for="imagen" class="form-label">Cargar imagen</label>
+        <div class="file-input-wrapper">
+          <input
+            type="file"
+            id="imagen"
+            formControlName="imagen"
+            class="file-input"
+            accept="image/*"
+            (change)="onFileSelected($event)"
+            [class.is-invalid]="submitted && f['imagen'].errors"
+          />
+          <label for="imagen" class="file-label">
+            <span class="file-icon">📁</span>
+            <span class="file-text">
+              {{ selectedFileName || 'Seleccionar imagen' }}
+            </span>
+          </label>
+        </div>
+        <div class="error-message" *ngIf="submitted && f['imagen'].errors">
+          <span *ngIf="f['imagen'].errors['required']">Imagen es requerida</span>
+        </div>
+      </div>
+
+      <!-- Buttons -->
+      <div class="form-buttons">
+        <button
+          type="button"
+          class="cancel-button"
+          (click)="onCancel()"
+        >
+          Cancelar
+        </button>
+
+        <button
+          type="button"
+          class="confirm-button"
+          (click)="onConfirmarSalida()"
+          [disabled]="servicioForm.invalid"
+        >
+          Confirmar salida
+        </button>
+      </div>
+    </form>
+
+    <!-- Menu Button -->
+    <button
+      type="button"
+      class="menu-button"
+      (click)="goToMenu()"
+    >
+      Menú
+    </button>
+  </div>
+</div>
+
+<!-- Confirmation Modal -->
+<div class="modal-overlay" *ngIf="showConfirmModal">
+  <div class="modal-box">
+    <h2 class="modal-title">¿Confirmar salida?</h2>
+    <p class="modal-message">¿Estás seguro de que deseas confirmar la salida del servicio?</p>
+    
+    <div class="modal-buttons">
+      <button class="modal-button modal-button-secondary" (click)="closeConfirmModal()">
+        Cancelar
+      </button>
+      <button class="modal-button modal-button-primary" (click)="confirmSubmit()">
+        Confirmar
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Success Modal -->
+<div class="modal-overlay" *ngIf="showSuccessModal">
+  <div class="modal-box">
+    <div class="modal-icon">✓</div>
+    <h2 class="modal-title">¡Servicio registrado!</h2>
+    <p class="modal-message">El nuevo servicio ha sido registrado exitosamente.</p>
+    
+    <div class="modal-buttons">
+      <button class="modal-button modal-button-primary" (click)="closeSuccessModal()">
+        Nuevo Servicio
+      </button>
+      <button class="modal-button modal-button-secondary" (click)="goToMenu()">
+        Volver al menú
+      </button>
+    </div>
+  </div>
+</div>

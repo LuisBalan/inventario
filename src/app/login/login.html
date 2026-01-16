@@ -1,0 +1,54 @@
+<div class="login-container">
+  <div class="login-box">
+    <h1 class="login-title">Iniciar sesión</h1>
+
+    <div class="alert-error" *ngIf="loginError">
+      {{ loginError }}
+    </div>
+    
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+      <!-- User Field -->
+      <div class="form-group">
+        <label for="user" class="form-label">Usuario</label>
+        <input
+          type="text"
+          id="user"
+          formControlName="user"
+          class="form-input"
+          placeholder="Escriba su nombre de usuario"
+          [class.is-invalid]="submitted && f['user'].errors"
+        />
+        <div class="error-message" *ngIf="submitted && f['user'].errors">
+          <span *ngIf="f['user'].errors['required']">El nombre de usuario es obligatorio.</span>
+          <span *ngIf="f['user'].errors['minlength']">El usuario debe contener al menos 3 caracteres.</span>
+        </div>
+      </div>
+
+      <!-- Password Field -->
+      <div class="form-group">
+        <label for="password" class="form-label">Contraseña</label>
+        <input
+          type="password"
+          id="password"
+          formControlName="password"
+          class="form-input"
+          placeholder="Ingrese su contraseña"
+          [class.is-invalid]="submitted && f['password'].errors"
+        />
+        <div class="error-message" *ngIf="submitted && f['password'].errors">
+          <span *ngIf="f['password'].errors['required']">La contraseña es obligatoria.</span>
+          <span *ngIf="f['password'].errors['minlength']">La contraseña debe ser de al menos 5 caracteres de longitud.</span>
+        </div>
+      </div>
+
+      <!-- Submit Button -->
+      <button
+        type="submit"
+        class="submit-button"
+        [disabled]="loginForm.invalid"
+      >
+        Entrar
+      </button>
+    </form>
+  </div>
+</div>

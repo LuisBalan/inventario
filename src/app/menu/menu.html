@@ -1,0 +1,39 @@
+<div class="menu-header">
+  <h1 class="menu-header-title">Inventario</h1>
+  <button class="logout-btn" (click)="logout()" title="Cerrar Sesión">
+    <span class="logout-icon">🚪</span>
+    <span class="logout-text">Cerrar Sesión</span>
+  </button>
+</div>
+
+<div class="menu-container">
+  <div class="menu-box">
+    <h1 class="menu-title">Menú Principal</h1>
+
+    <div class="menu-buttons">
+      <button
+        class="menu-button"
+        (click)="navigateTo('/nueva-entrada')"
+      >
+        <span class="button-icon">➕</span>
+        <span class="button-text">Agregar nueva entrada</span>
+      </button>
+
+      <button
+        class="menu-button"
+        (click)="navigateTo('/reports')"
+      >
+        <span class="button-icon">📊</span>
+        <span class="button-text">Ver reportes</span>
+      </button>
+
+      <button
+        class="menu-button"
+        (click)="navigateTo('/nuevo-servicio')"
+      >
+        <span class="button-icon">⚙️</span>
+        <span class="button-text">Nuevo Servicio</span>
+      </button>
+    </div>
+  </div>
+</div>

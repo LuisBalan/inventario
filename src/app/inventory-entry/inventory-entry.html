@@ -1,0 +1,120 @@
+<div class="entry-container">
+  <div class="entry-box">
+    <h1 class="entry-title">Nueva entrada</h1>
+
+    <form [formGroup]="entryForm" (ngSubmit)="onSubmit()">
+      <!-- Repartidor Field -->
+      <div class="form-group">
+        <label for="repartidor" class="form-label">Repartidor</label>
+        <input
+          type="text"
+          id="repartidor"
+          formControlName="repartidor"
+          class="form-input"
+          placeholder="Nombre del repartidor"
+          [class.is-invalid]="submitted && f['repartidor'].errors"
+        />
+        <div class="error-message" *ngIf="submitted && f['repartidor'].errors">
+          <span *ngIf="f['repartidor'].errors['required']">Repartidor es requerido</span>
+        </div>
+      </div>
+
+      <!-- Tipo Field -->
+      <div class="form-group">
+        <label for="tipo" class="form-label">Tipo</label>
+        <select
+          id="tipo"
+          formControlName="tipo"
+          class="form-input"
+          [class.is-invalid]="submitted && f['tipo'].errors"
+        >
+          <option value="">Seleccione un tipo</option>
+          <option value="alimentos">Alimentos</option>
+          <option value="bebidas">Bebidas</option>
+          <option value="otros">Otros</option>
+        </select>
+        <div class="error-message" *ngIf="submitted && f['tipo'].errors">
+          <span *ngIf="f['tipo'].errors['required']">Tipo es requerido</span>
+        </div>
+      </div>
+
+      <!-- Cantidad Field -->
+      <div class="form-group">
+        <label for="cantidad" class="form-label">Cantidad</label>
+        <input
+          type="number"
+          id="cantidad"
+          formControlName="cantidad"
+          class="form-input"
+          placeholder="Cantidad"
+          [class.is-invalid]="submitted && f['cantidad'].errors"
+        />
+        <div class="error-message" *ngIf="submitted && f['cantidad'].errors">
+          <span *ngIf="f['cantidad'].errors['required']">Cantidad es requerida</span>
+          <span *ngIf="f['cantidad'].errors['min']">Cantidad debe ser mayor a 0</span>
+        </div>
+      </div>
+
+      <!-- Imagen Field -->
+      <div class="form-group">
+        <label for="imagen" class="form-label">Agregar imagen</label>
+        <div class="file-input-wrapper">
+          <input
+            type="file"
+            id="imagen"
+            formControlName="imagen"
+            class="file-input"
+            accept="image/*"
+            (change)="onFileSelected($event)"
+            [class.is-invalid]="submitted && f['imagen'].errors"
+          />
+          <label for="imagen" class="file-label">
+            <span class="file-icon">📁</span>
+            <span class="file-text">
+              {{ selectedFileName || 'Seleccionar imagen' }}
+            </span>
+          </label>
+        </div>
+        <div class="error-message" *ngIf="submitted && f['imagen'].errors">
+          <span *ngIf="f['imagen'].errors['required']">Imagen es requerida</span>
+        </div>
+      </div>
+
+      <!-- Submit Button -->
+      <button
+        type="submit"
+        class="submit-button"
+        [disabled]="entryForm.invalid"
+      >
+        Agregar a inventario
+      </button>
+
+      <!-- Menu Button -->
+      <button
+        type="button"
+        class="menu-button"
+        (click)="goToMenu()"
+      >
+        Menú
+      </button>
+    </form>
+  </div>
+</div>
+
+<!-- Success Modal -->
+<div class="modal-overlay" *ngIf="showSuccessModal">
+  <div class="modal-box">
+    <div class="modal-icon">✓</div>
+    <h2 class="modal-title">¡Entrada registrada!</h2>
+    <p class="modal-message">La nueva entrada ha sido agregada al inventario exitosamente.</p>
+    
+    <div class="modal-buttons">
+      <button class="modal-button modal-button-primary" (click)="closeModal()">
+        Agregar otra entrada
+      </button>
+      <button class="modal-button modal-button-secondary" (click)="backToMenu()">
+        Volver al menú
+      </button>
+    </div>
+  </div>
+</div>
